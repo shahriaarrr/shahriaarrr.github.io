@@ -4,24 +4,29 @@ import { BsTwitterX } from "react-icons/bs";
 
 const socials = [
     {
+        label: "GitHub",
         icon: <FaGithub />,
         path: 'https://github.com/shahriaarrr'
     },
     {
+        label: "LinkedIn",
         icon: <FaLinkedin />,
-        path: 'https://linkedin.com/in/shahriaarrr'
+        path: 'https://www.linkedin.com/in/shahriaarrr/'
     },
     {
+        label: "YouTube",
         icon: <FaYoutube />,
-        path: 'https://youtube.com/@shahriaarrr'
+        path: 'https://www.youtube.com/@shahriaarrr'
     },
     {
+        label: "Telegram",
         icon: <FaTelegramPlane />,
-        path: 'https://t.me/shahriaarrr'
+        path: 'https://t.me/shahriaarrr12'
     },
     {
+        label: "X",
         icon: <BsTwitterX />,
-        path: 'https://x.com/shahriaarrr'
+        path: 'https://twitter.com/shahriaarrr'
     },
 ]
 
@@ -30,7 +35,14 @@ const Social = ({containerStyles, iconStyles}) => {
     <div className={containerStyles}>
         {socials.map((item, index) => {
             return (
-                <Link key={index} href={item.path} className={iconStyles}>
+                <Link
+                    key={item.label}
+                    href={item.path}
+                    className={iconStyles}
+                    aria-label={item.label}
+                    target="_blank"
+                    rel="noreferrer"
+                >
                     {item.icon}
                 </Link>
             )
